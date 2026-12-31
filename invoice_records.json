@@ -1,0 +1,10 @@
+[
+    {
+        "Vendor": "ABC Office Supplies",
+        "Invoice Number": "INV-1001"
+    },
+    {
+        "Vendor": "ABC Stationery Supplies",
+        "Invoice Number": "INV-1003"
+    }
+]
