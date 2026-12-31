@@ -1,72 +1,112 @@
-# SmartDocs – Invoice Extractor
+# SmartDocs – PDF Invoice Extraction and Validation
+
+A Python-based web application that extracts important information from PDF invoices, performs basic validation checks, and identifies invoices that require human review.
 
 ## 1. Challenge
 
-The Invoice That Almost Got Paid
+**The Invoice That Almost Got Paid**
+
+The objective of this challenge is to build a simple invoice-processing tool that helps city council accounts teams identify missing information, incorrect totals, and possible duplicate invoices before payment processing.
 
 ## 2. Problem Statement
 
-The purpose of this project is to help city council accounts teams extract important information from supplier invoices and identify possible errors before payment processing.
+Manually reviewing supplier invoices can be time-consuming and may lead to human errors.
 
-Manually checking invoices can take time. This application extracts invoice details and performs basic validation checks to identify invoices that need human review.
+SmartDocs aims to simplify the initial invoice review process by extracting important invoice details and performing automated validation checks.
 
-## 3. Questions and Assumptions
+The application helps identify:
+- Missing invoice information.
+- Incorrect invoice totals.
+- Possible duplicate invoices.
+- Invoices that require human review.
 
-### Questions for the Customer
+The application does not approve or process payments automatically. Final approval must always be performed by a human.
 
-1. Which invoice formats should the application support?
+## 3. Questions for the Customer
+
+Before developing a real-world invoice-processing system, I would ask the following questions:
+
+1. Which invoice formats should the application support (PDF, scanned images, or Excel)?
 2. Which currencies and date formats are commonly used?
 3. How should duplicate invoices be identified?
-4. What should happen when invoice information is missing or unclear?
+4. What should happen when invoice details are missing or unclear?
 5. How should invoice information be stored and protected?
+6. Should the system support different invoice layouts from multiple vendors?
 
-### Assumptions
+## 4. Assumptions
 
-- The initial application supports PDF invoices.
-- INR is used in the sample invoices.
+For the initial version, I made the following assumptions:
+
+- The application supports PDF invoices.
+- Sample invoices use INR currency.
 - Duplicate invoices are identified using vendor name and invoice number.
-- Missing or incorrect information requires human review.
-- Automated checks do not approve payments.
+- Missing vendor information requires human review.
+- Invoice totals are checked using Subtotal + Tax = Total Due.
+- Unclear or incorrect information should not be automatically approved.
 - Human approval is mandatory before payment.
 
-## 4. What I Built
+## 5. What I Built
 
-SmartDocs Invoice Extractor is a Python-based web application built using Streamlit.
+SmartDocs is a web application developed using Python and Streamlit.
 
-### Features
+It allows users to upload PDF invoices, extract invoice details, and perform basic validation checks through a simple interface.
 
-- Upload PDF invoices.
-- Extract invoice text using PyMuPDF.
-- Extract basic invoice information:
-  - Vendor name
-  - Invoice number
-  - Invoice date
-  - Due date
-  - Item details
-  - Quantity
-  - Unit price
-  - Subtotal
-  - Tax
-  - Total due
-- Validate invoice amounts.
-- Detect possible duplicate invoices.
-- Identify missing vendor information.
-- Display human review warnings.
-- Display the original extracted PDF text.
+### Key Features
 
-## 5. Technologies Used
+**1. PDF Upload**
+- Upload supplier invoices in PDF format.
 
-- Python
-- Streamlit
-- PyMuPDF
-- Pandas
-- Regular Expressions
-- JSON
+**2. Text Extraction**
+- Extract text from PDF documents using PyMuPDF.
 
-## 6. Project Structure
+**3. Invoice Information Extraction**
+
+The application extracts the following information from supported sample invoice layouts:
+
+- Vendor Name
+- Invoice Number
+- Invoice Date
+- Due Date
+- Item Description
+- Quantity
+- Unit Price
+- Subtotal
+- Tax
+- Total Due
+
+**4. Invoice Validation**
+- Check whether vendor information is available.
+- Check whether invoice number is available.
+- Compare Subtotal + Tax with Total Due.
+- Identify amount mismatches.
+
+**5. Duplicate Invoice Detection**
+- Compare vendor name and invoice number with previously saved records.
+- Identify possible duplicate invoices.
+
+**6. Human Review**
+- Display warnings when validation issues are identified.
+- Show a clear validation status.
+- Keep human approval mandatory.
+
+**7. Original PDF Text**
+- Display the extracted text for review and troubleshooting.
+
+## 6. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Application development |
+| Streamlit | Web application interface |
+| PyMuPDF | PDF text extraction |
+| Pandas | Tabular data display |
+| Regular Expressions | Invoice field extraction |
+| JSON | Storing duplicate invoice records |
+
+## 7. Project Structure
 
 ```text
-SmartDocs_Invoice_Extractor/
+SmartDocs-Invoice-Extractor/
 │
 ├── app.py
 ├── invoice_extractor.py
@@ -84,83 +124,121 @@ SmartDocs_Invoice_Extractor/
     └── sample_invoice_3_wrong_total.pdf
 ```
 
-## 7. How to Run the Application
+## 8. How to Run the Application
 
-### Step 1: Clone the repository
+### Prerequisites
+
+- Python 3.10 or above
+- pip package manager
+
+### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/radhika-kadaboina/SmartDocs-Invoice-Extractor.git
 ```
 
-### Step 2: Open the project folder
+### Step 2: Open the Project Folder
 
 ```bash
-cd SmartDocs_Invoice_Extractor
+cd SmartDocs-Invoice-Extractor
 ```
 
-### Step 3: Create a virtual environment
+### Step 3: Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### Step 4: Activate the environment
+### Step 4: Activate the Virtual Environment
 
-Windows:
+For Windows:
 
 ```bash
 .venv\Scripts\activate
 ```
 
-### Step 5: Install dependencies
+### Step 5: Install Required Packages
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 6: Run the application
+### Step 6: Run the Application
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Open the local URL displayed in the terminal.
+Open the local URL displayed in the terminal, usually:
 
-## 8. Verification Log
+`http://localhost:8501`
 
-| Test | Expected Result | Actual Result |
+## 9. Verification and Testing
+
+The following test scenarios were performed using sample PDF invoices.
+
+| Test Scenario | Expected Result | Actual Result |
 |---|---|---|
-| Normal invoice | Validation successful | Passed |
+| Normal invoice | Validation checks pass | Passed |
 | Duplicate invoice | Duplicate detected | Passed |
 | Missing vendor | Human review required | Passed |
 | Incorrect total | Amount mismatch detected | Passed |
-| Poor-quality scanned invoice | Review or unreadable text warning | Not tested |
+| Poor-quality scanned invoice | Unreadable text or review warning | Not tested |
 
-## 9. AI Usage
+### Testing Observations
 
-AI assistance was used to understand the requirements, troubleshoot errors, improve code, and prepare project documentation.
+- A normal invoice passed the basic validation checks.
+- Uploading the same invoice again identified it as a possible duplicate.
+- An invoice without vendor information was flagged for human review.
+- An invoice with an incorrect total was flagged because Subtotal + Tax did not match Total Due.
+- Poor-quality scanned invoice handling has not yet been tested.
 
-The current application uses Python-based text extraction and validation. No external AI API is integrated.
+## 10. AI Usage
 
-## 10. Limitations and Future Improvements
+AI assistance was used during development to:
 
-- Current extraction logic supports the sample invoice formats and needs improvement for different vendor layouts.
-- Image-based scanned invoices need OCR support.
-- More invoice formats and currencies can be supported.
-- Confidence scores can be added for extracted fields.
-- Better error handling and data protection can be implemented.
-- AI-based invoice extraction can be considered in future versions.
+- Understand the challenge requirements.
+- Get guidance on Python implementation.
+- Troubleshoot coding errors.
+- Improve application functionality.
+- Prepare project documentation.
 
-## 11. Important Note
+The current application uses Python-based PDF text extraction, regular expressions, and validation logic.
 
-This application only extracts invoice information and performs basic validation checks.
+**No external AI API is integrated into the current application.**
 
-It does not approve payments automatically. Human approval is required before any payment is processed.
+## 11. Limitations
 
-## 12. Demo
+- The current extraction logic is designed for the sample invoice layouts and may not work correctly with every vendor format.
+- Image-based scanned PDFs are not currently supported through OCR.
+- Only basic invoice validation checks are implemented.
+- Currency and date-format handling is limited.
+- Extraction confidence scores are not currently available.
 
-Demo link: [Add your demo link here]
+## 12. Future Improvements
 
-## 13. GitHub Repository
+- Add OCR support for scanned invoices.
+- Support multiple vendor invoice layouts.
+- Improve invoice field extraction.
+- Add more validation rules.
+- Introduce extraction confidence scores.
+- Improve error handling and data protection.
+- Explore AI-based invoice extraction.
 
-Repository link: [Add your GitHub repository link here]
+## 13. Important Note
+
+SmartDocs is an invoice extraction and validation support tool.
+
+It identifies possible issues and helps accounts teams review invoices before payment processing.
+
+**Automated checks do not approve payments. Human approval is always required.**
+
+## 14. GitHub Repository
+
+[View SmartDocs – Invoice Extractor on GitHub](https://github.com/radhika-kadaboina/SmartDocs-Invoice-Extractor)
+
+## 15. Project Status
+
+Initial working version completed with basic PDF extraction, validation, and duplicate detection.
+
+Further improvements, including OCR and support for different invoice layouts, are planned.
